@@ -20,7 +20,10 @@ fi
 
 # we grab the number of files and the number of matched lines
 numfiles=$(ls -A "$filesdir" | wc -l)
-files_found=$(ls "$filesdir")
-matched_lines=$(ls -A "$filesdir" | grep -o "$searchstr" | wc -l)
+matched_lines=$(grep -rni "$searchstr" "$filesdir" | wc -l)
 
+if [[ "$matched_lines" == 0 ]]; then
+    echo "No matched lines found"
+    exit 1
+fi
 echo "The number of files are $numfiles and the number of matching lines are $matched_lines in the files"
